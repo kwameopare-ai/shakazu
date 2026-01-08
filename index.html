@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DC Dance Dept.</title>
+
+  <style>
+    :root{
+      --paper: #f3efe3;          /* warm paper */
+      --ink: #16130f;            /* near-black ink */
+      --muted: #4a4238;          /* soft ink */
+      --rule: rgba(22,19,15,.16);
+      --brass: #b48a2c;          /* brass accent */
+      --clay: #a1552b;           /* optional secondary accent */
+      --max: 980px;
+      --radius: 18px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+
+    body{
+      margin:0;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 800px at 10% 0%, rgba(180,138,44,.10), transparent 60%),
+        radial-gradient(900px 700px at 95% 20%, rgba(161,85,43,.08), transparent 55%),
+        linear-gradient(0deg, rgba(22,19,15,.03), rgba(22,19,15,.03)),
+        var(--paper);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      line-height: 1.65;
+    }
+
+    /* Subtle print-like noise using CSS only (no external assets) */
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background:
+        repeating-linear-gradient(0deg, rgba(22,19,15,.02), rgba(22,19,15,.02) 1px, transparent 1px, transparent 3px);
+      mix-blend-mode:multiply;
+      opacity:.25;
+    }
+
+    .wrap{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 3.25rem 1.5rem 4rem;
+      position:relative;
+    }
+
+    header{
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 2.25rem 2rem 2rem;
+      background: rgba(255,255,255,.35);
+      backdrop-filter: blur(6px);
+    }
+
+    .kicker{
+      display:flex;
+      align-items:center;
+      gap:.75rem;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      font-size:.78rem;
+      color: var(--muted);
+      margin:0 0 .75rem 0;
+    }
+
+    .kicker .dot{
+      width:.55rem;
+      height:.55rem;
+      border-radius:999px;
+      background: var(--brass);
+      box-shadow: 0 0 0 3px rgba(180,138,44,.18);
+    }
+
+    h1{
+      margin:0 0 .6rem 0;
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      letter-spacing: -0.03em;
+      line-height: 1.02;
+    }
+
+    .tagline{
+      margin:0;
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 60ch;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    @media (min-width: 900px){
+      .grid{
+        grid-template-columns: 1.05fr .95fr;
+        align-items:start;
+      }
+    }
+
+    .card{
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 1.7rem 1.7rem 1.5rem;
+      background: rgba(255,255,255,.42);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 18px 40px rgba(22,19,15,.06);
+    }
+
+    .card h2{
+      margin:0 0 .8rem 0;
+      font-size: 1.05rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .card p{
+      margin:0 0 .9rem 0;
+    }
+
+    .rule{
+      height:1px;
+      background: var(--rule);
+      margin: 1.25rem 0 1.25rem;
+    }
+
+    .pillars{
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display:grid;
+      gap: .85rem;
+    }
+
+    .pillars li{
+      padding: .9rem 1rem;
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      background: rgba(243,239,227,.55);
+    }
+
+    .pillars strong{
+      color: var(--ink);
+    }
+
+    .pillars span{
+      color: var(--muted);
+    }
+
+    .ethos{
+      border-left: 4px solid var(--brass);
+      padding-left: 1.1rem;
+      margin: 0;
+      font-size: 1.18rem;
+      line-height: 1.55;
+    }
+
+    .ethos .em{
+      font-weight: 800;
+      letter-spacing:-0.01em;
+    }
+
+    .impact{
+      columns: 1;
+      column-gap: 2rem;
+      margin:0;
+      padding:0 0 0 1.1rem;
+      color: var(--muted);
+    }
+
+    @media(min-width: 900px){
+      .impact{
+        columns: 2;
+      }
+    }
+
+    .impact li{
+      margin: 0 0 .6rem 0;
+    }
+
+    footer{
+      margin-top: 2rem;
+      padding-top: 1rem;
+      color: var(--muted);
+      font-size: .9rem;
+      display:flex;
+      justify-content: space-between;
+      gap: 1rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .stamp{
+      font-size:.78rem;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      color: var(--muted);
+    }
+
+    .stamp b{
+      color: var(--ink);
+    }
+
+    /* Optional: print-friendly */
+    @media print{
+      body{ background:white; }
+      body::before{ display:none; }
+      header,.card{ background:white; box-shadow:none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <header>
+      <p class="kicker"><span class="dot"></span> Cultural Arts Initiative</p>
+      <h1>DC Dance Dept.</h1>
+      <p class="tagline"><em>Rooted in DC. Moving the World.</em></p>
+    </header>
+
+    <div class="grid">
+
+      <section class="card">
+        <h2>Who We Are</h2>
+        <p>
+          DC Dance Dept. is a cultural arts initiative that uses dance and the performing arts
+          to activate Washington, DC’s original creative voice. Rooted in community and lineage,
+          we create space for expression, connection, and exchange—locally and globally.
+        </p>
+
+        <div class="rule"></div>
+
+        <h2>Mission</h2>
+        <p>
+          DC Dance Dept. uses dance and the performing arts to activate Washington, DC’s original
+          cultural voice—creating space for fellowship, access, and exchange, while carrying the
+          city’s creative language from its neighborhoods to the world.
+        </p>
+
+        <div class="rule"></div>
+
+        <h2>Vision</h2>
+        <p>
+          We envision a DC where culture is lived, not erased—where the city’s original creative
+          pulse moves outward into global conversation. From Hobart to Nollywood, DC Dance Dept.
+          transmits local expression to international stages, honoring lineage while advancing
+          culture forward.
+        </p>
+      </section>
+
+      <aside class="card">
+        <h2>What We Do</h2>
+        <ul class="pillars">
+          <li><strong>Performance</strong> <span>— Showcasing dance as living culture and collective memory</span></li>
+          <li><strong>Fellowship</strong> <span>— Building community through shared creative practice</span></li>
+          <li><strong>Workshops &amp; Exchange</strong> <span>— Facilitating skill-sharing, dialogue, and cross-cultural connection</span></li>
+        </ul>
+
+        <div class="rule"></div>
+
+        <h2>Why It Matters</h2>
+        <p>
+          As access narrows and cultural spaces disappear, DC Dance Dept. ensures that the city’s
+          foundational creative expressions remain active, visible, and evolving. We center voices
+          and traditions shaped before displacement and expand their reach beyond familiar boundaries.
+        </p>
+
+        <div class="rule"></div>
+
+        <h2>Our Ethos</h2>
+        <p class="ethos">
+          <span class="em">This is not preservation.</span><br/>
+          <span class="em">This is transmission.</span><br/><br/>
+          Culture moves through bodies, communities, and time.<br/>
+          We move it forward.
+        </p>
+
+        <div class="rule"></div>
+
+        <h2>Impact</h2>
+        <ul class="impact">
+          <li>Expands access to creative platforms</li>
+          <li>Strengthens cultural identity and community belonging</li>
+          <li>Supports emerging and underrepresented artists</li>
+          <li>Positions DC as a living contributor to global cultural exchange</li>
+        </ul>
+      </aside>
+
+    </div>
+
+    <footer>
+      <div class="stamp"><b>DC Dance Dept.</b> — one-page profile</div>
+      <div class="stamp">© <span id="year"></span></div>
+    </footer>
+
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+
